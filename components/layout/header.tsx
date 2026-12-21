@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useState } from "react"
 import { useSession, signIn, signOut } from "next-auth/react"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -17,47 +18,51 @@ import { getInitials } from "@/lib/utils"
 
 export function Header() {
   const { data: session, status } = useSession()
+  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 items-center">
+      <div className="container flex h-[72px] items-center">
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Sparkles className="h-6 w-6 text-primary" />
-            <span className="hidden font-bold sm:inline-block">
-              Lovable Clone
+            <span className="indus-mark" aria-hidden="true" />
+            <span className="hidden font-bold tracking-tight sm:inline-block">
+              IndusStudio
             </span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
             <Link
-              href="/features"
+              href="/#features"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
               Features
             </Link>
             <Link
-              href="/templates"
+              href="/#templates"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
               Templates
             </Link>
             <Link
-              href="/pricing"
+              href="/#pricing"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
               Pricing
             </Link>
             <Link
-              href="/docs"
+              href="/#how-it-works"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
-              Docs
+              How it works
             </Link>
           </nav>
         </div>
 
         {/* Mobile menu button */}
         <button
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav"
+          onClick={() => setMenuOpen(!menuOpen)}
           className="inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:text-accent-foreground h-9 py-2 mr-2 px-0 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 md:hidden"
         >
           <Menu className="h-6 w-6" />
@@ -67,8 +72,8 @@ export function Header() {
         <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
           <div className="w-full flex-1 md:w-auto md:flex-none">
             <Link href="/" className="flex items-center space-x-2 md:hidden">
-              <Sparkles className="h-6 w-6 text-primary" />
-              <span className="font-bold">Lovable Clone</span>
+              <span className="indus-mark" aria-hidden="true" />
+              <span className="font-bold">IndusStudio</span>
             </Link>
           </div>
           <nav className="flex items-center space-x-2">
@@ -126,7 +131,7 @@ export function Header() {
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link href="/pricing">
+                      <Link href="/#pricing">
                         <Crown className="mr-2 h-4 w-4" />
                         Upgrade
                       </Link>
@@ -152,6 +157,13 @@ export function Header() {
           </nav>
         </div>
       </div>
+      {menuOpen && (
+        <nav id="mobile-nav" className="container grid gap-3 border-t py-4 text-sm md:hidden">
+          {["features", "templates", "pricing", "how-it-works"].map((item) => (
+            <Link key={item} href={"/#" + item} onClick={() => setMenuOpen(false)} className="capitalize">{item.replace(/-/g, " ")}</Link>
+          ))}
+        </nav>
+      )}
     </header>
   )
 }
