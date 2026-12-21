@@ -1,4 +1,3 @@
-import { Button } from '@/components/ui/button'
 import { Hero } from '@/components/marketing/hero'
 import { Features } from '@/components/marketing/features'
 import { HowItWorks } from '@/components/marketing/how-it-works'
@@ -11,16 +10,16 @@ import { Footer } from '@/components/layout/footer'
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="studio-landing flex flex-col min-h-screen">
       <Header />
       
       <main className="flex-1">
         <Hero />
-        <Features />
-        <HowItWorks />
-        <Templates />
-        <Pricing />
-        <FAQ />
+        <div id="features"><Features /></div>
+        <div id="how-it-works"><HowItWorks /></div>
+        <div id="templates"><Templates /></div>
+        <div id="pricing"><Pricing /></div>
+        <div id="faq"><FAQ /></div>
         <CTA />
       </main>
       
