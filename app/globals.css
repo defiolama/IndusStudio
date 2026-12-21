@@ -2,53 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap');
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 262 83% 58%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222.2 84% 4.9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 262 83% 58%;
-    --radius: 0.5rem;
+    --background: 40.0 60.0% 96.1%;
+    --foreground: 162.9 31.3% 13.1%;
+    --card: 48.0 100.0% 99.0%;
+    --card-foreground: 162.9 31.3% 13.1%;
+    --popover: 48.0 100.0% 99.0%;
+    --popover-foreground: 162.9 31.3% 13.1%;
+    --primary: 163.6 61.1% 21.2%;
+    --primary-foreground: 48.0 100.0% 99.0%;
+    --secondary: 141.8 29.7% 92.7%;
+    --secondary-foreground: 161.8 63.5% 20.4%;
+    --muted: 80.0 20.0% 94.1%;
+    --muted-foreground: 160.0 8.4% 35.1%;
+    --accent: 130.0 26.1% 91.0%;
+    --accent-foreground: 165.0 65.0% 15.7%;
+    --destructive: 1.9 59.2% 41.4%;
+    --destructive-foreground: 48.0 100.0% 99.0%;
+    --border: 120.0 11.4% 86.3%;
+    --input: 133.8 13.4% 81.0%;
+    --ring: 161.1 56.8% 31.8%;
+    --radius: 0.875rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 262 83% 58%;
-    --primary-foreground: 222.2 84% 4.9%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 262 83% 58%;
+    --background: 161.2 28.6% 11.0%;
+    --foreground: 80.0 23.1% 94.9%;
+    --card: 160.0 28.0% 14.7%;
+    --card-foreground: 80.0 23.1% 94.9%;
+    --popover: 160.0 28.0% 14.7%;
+    --popover-foreground: 80.0 23.1% 94.9%;
+    --primary: 148.3 31.7% 67.3%;
+    --primary-foreground: 159.4 46.7% 14.7%;
+    --secondary: 156.4 25.5% 21.6%;
+    --secondary-foreground: 138.9 35.8% 89.6%;
+    --muted: 154.3 22.6% 18.2%;
+    --muted-foreground: 138.8 11.6% 72.9%;
+    --accent: 155.3 29.3% 22.7%;
+    --accent-foreground: 137.6 48.6% 93.1%;
+    --destructive: 2.9 45.0% 44.9%;
+    --destructive-foreground: 48.0 100.0% 99.0%;
+    --border: 150.0 18.1% 28.2%;
+    --input: 148.9 17.9% 29.6%;
+    --ring: 148.3 31.7% 67.3%;
   }
 }
 
@@ -57,7 +55,8 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
   }
 }
 
@@ -67,11 +66,11 @@
   }
   
   .gradient-bg {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #155745 0%, #237f62 100%);
   }
   
   .gradient-text {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #155745 0%, #237f62 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -174,3 +173,18 @@
     @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
   }
 }
+
+
+/* IndusStudio design system — shared by the public site and workspace. */
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { min-width: 320px; }
+::selection { background: #c6e6d6; color: #172c26; }
+.indus-mark { display: inline-flex; flex-shrink: 0; width: 2rem; height: 2rem; color: hsl(var(--primary)); background-color: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M1.7 17.35a18.55 18.55 0 0 1 34.32-6.72c-4.4 3.43-9.8 4.38-15.64 3.62-7.4-.97-13.63-.54-18.68 3.1ZM1.54 21.08c5.17-4.29 11.01-5.07 18.17-4.03 7.12 1.03 12.82-.24 17.62-3.75a18.55 18.55 0 0 1 1.14 5.48c-4.36 3.79-10.19 5.16-17.98 4.13-7.45-.99-13.09.02-17.73 3.85a18.55 18.55 0 0 1-1.22-5.68ZM3.98 29.49c4.92-3.72 10.26-4.48 16.11-3.64 7.72 1.08 13.39.16 18.26-3.18a18.55 18.55 0 0 1-34.37 6.82Z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.studio-display { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.055em; line-height: 1.02; }
+.studio-hero { background: radial-gradient(ellipse at 95% 100%, hsl(var(--secondary)) 0%, transparent 65%), hsl(var(--background)); }
+.studio-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px); background-size: 24px 24px; opacity: .55; mask-image: linear-gradient(90deg, transparent 30%, #000); }
+.studio-shell { position: relative; z-index: 1; }
+.studio-window { box-shadow: 0 22px 70px -38px rgba(21, 87, 69, .4); }
+.studio-landing section[id] { scroll-margin-top: 84px; }
+.studio-landing section h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.04em; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
