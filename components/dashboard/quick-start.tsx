@@ -21,7 +21,7 @@ const quickStartOptions = [
     description: "Describe your app idea and let AI generate the complete code",
     action: "Create with AI",
     href: "/create",
-    color: "bg-gradient-to-br from-purple-500 to-blue-600",
+    color: "bg-gradient-to-br from-studio-pine to-studio-sage",
     popular: true
   },
   {
@@ -30,7 +30,7 @@ const quickStartOptions = [
     description: "Pick from our collection of professional templates",
     action: "Browse Templates",
     href: "/templates",
-    color: "bg-gradient-to-br from-blue-500 to-cyan-600",
+    color: "bg-gradient-to-br from-studio-pine to-studio-green",
     popular: false
   },
   {
@@ -39,7 +39,7 @@ const quickStartOptions = [
     description: "Import an existing repository to continue development",
     action: "Import Project",
     href: "/import",
-    color: "bg-gradient-to-br from-green-500 to-emerald-600",
+    color: "bg-gradient-to-br from-studio-sage to-studio-green",
     popular: false
   }
 ]
@@ -54,7 +54,7 @@ export function QuickStart() {
             <Sparkles className="h-8 w-8 text-primary" />
           </div>
         </div>
-        <h1 className="text-3xl font-bold">Welcome to Lovable Clone!</h1>
+        <h1 className="text-3xl font-bold">Welcome to IndusStudio</h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
           Let's build something amazing together. Choose how you'd like to get started.
         </p>
