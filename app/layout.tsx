@@ -13,12 +13,12 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Lovable Clone - AI-Powered App Builder',
+  title: 'IndusStudio — AI App Builder',
   description: 'Build full-stack applications with AI. No code required. Turn your ideas into working apps in minutes.',
   keywords: ['AI', 'no-code', 'app builder', 'web development', 'artificial intelligence'],
-  authors: [{ name: 'Lovable Clone Team' }],
-  creator: 'Lovable Clone',
-  publisher: 'Lovable Clone',
+  authors: [{ name: 'IndusRouter' }],
+  creator: 'IndusStudio',
+  publisher: 'IndusStudio',
   formatDetection: {
     email: false,
     address: false,
@@ -26,33 +26,19 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL(process.env.NEXTAUTH_URL || 'http://localhost:3000'),
   openGraph: {
-    title: 'Lovable Clone - AI-Powered App Builder',
+    title: 'IndusStudio — AI App Builder',
     description: 'Build full-stack applications with AI. No code required.',
     url: '/',
-    siteName: 'Lovable Clone',
+    siteName: 'IndusStudio',
     locale: 'en_US',
     type: 'website',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Lovable Clone - AI-Powered App Builder',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Lovable Clone - AI-Powered App Builder',
+    title: 'IndusStudio — AI App Builder',
     description: 'Build full-stack applications with AI. No code required.',
-    images: ['/og-image.png'],
   },
-  icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
-    apple: '/apple-touch-icon.png',
-  },
-  manifest: '/site.webmanifest',
+  icons: { icon: "/river.svg" },
 }
 
 export default function RootLayout({
@@ -65,7 +51,7 @@ export default function RootLayout({
       <body className={`${inter.variable} font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
