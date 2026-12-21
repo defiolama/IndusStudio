@@ -33,9 +33,9 @@ export function DashboardHeader({ user }: DashboardHeaderProps) {
       <div className="container flex h-16 items-center justify-between">
         <div className="flex items-center gap-6">
           <Link href="/dashboard" className="flex items-center space-x-2">
-            <Sparkles className="h-6 w-6 text-primary" />
-            <span className="hidden font-bold sm:inline-block">
-              Lovable Clone
+            <span className="indus-mark" aria-hidden="true" />
+            <span className="hidden font-bold tracking-tight sm:inline-block">
+              IndusStudio
             </span>
           </Link>
           
@@ -47,13 +47,13 @@ export function DashboardHeader({ user }: DashboardHeaderProps) {
               Dashboard
             </Link>
             <Link
-              href="/templates"
+              href="/#templates"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
               Templates
             </Link>
             <Link
-              href="/docs"
+              href="/#how-it-works"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
               Docs
